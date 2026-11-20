@@ -5,7 +5,7 @@
     "compatibilityLevel": "JAVA_21",
     "mixins": [
         "accessor.WindVaneBlockTileAccessor",
-        "burnt.PlumRiseTickProcedureMixin",
+        "burnt.PlumeRiseTickProcedureMixin",
         "burnt.WindWakerProcedureMixin",
         "particlerain.ParticleRainMixin",
         "simpleclouds.CloudManagerMixin",

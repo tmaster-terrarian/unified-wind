@@ -8,11 +8,9 @@ import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.pixelbank.burnt.configuration.BurntBasicConfigConfiguration;
-import net.pixelbank.burnt.procedures.PlumRiseTickProcedure;
-import org.joml.Vector3f;
+import net.pixelbank.burnt.procedures.PlumeRiseTickProcedure;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,8 +21,8 @@ import java.util.Set;
 @Restriction(require = {
     @Condition("burnt")
 })
-@Mixin(PlumRiseTickProcedure.class)
-public class PlumRiseTickProcedureMixin
+@Mixin(PlumeRiseTickProcedure.class)
+public class PlumeRiseTickProcedureMixin
 {
     @Inject(method = "execute", cancellable = true, at = @At(value = "HEAD"))
     private static void unifiedWind$execute(LevelAccessor world, CallbackInfo ci)
