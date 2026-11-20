@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.bscit.unified_wind.api.DefaultWindDriver;
 import dev.bscit.unified_wind.api.WindData;
 import dev.bscit.unified_wind.api.WindDriver;
+import dev.bscit.unified_wind.api.drivers.*;
 import dev.bscit.unified_wind.mixin.client.accessor.ParticleAccessor;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.PartitioningSerializer;
@@ -77,11 +78,16 @@ public class UnifiedWind
         switch(config.compat.driver)
         {
             case INTEGRATED:
-                currentDriver = new DefaultWindDriver();
+                break;
+            case GRASSIER_GRASS:
+                if(ModList.get().isLoaded("grassiergrass"))
+                    currentDriver = new GrassierGrassDriver();
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + config.compat.driver);
         }
+        if(currentDriver == null)
+            currentDriver = new DefaultWindDriver();
     }
 
     private static String logCompat(boolean configCondition, String modId, String modName)

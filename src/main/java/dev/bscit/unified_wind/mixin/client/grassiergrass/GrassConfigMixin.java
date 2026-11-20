@@ -4,6 +4,7 @@ import com.leonardoinc22.shortgrass.config.GrassConfig;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.bscit.unified_wind.CommonConfig;
 import dev.bscit.unified_wind.UnifiedWind;
+import dev.bscit.unified_wind.WindDrivers;
 import dev.bscit.unified_wind.api.WindData;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -28,7 +29,7 @@ public abstract class GrassConfigMixin
     @ModifyReturnValue(method = "smoothWindDirectionOffset", at = @At("RETURN"))
     private static float unifiedWind$windDirection(float orig)
     {
-        if(!CommonConfig.get().compat.grassierGrass)
+        if(!CommonConfig.get().compat.grassierGrass || CommonConfig.get().compat.driver == WindDrivers.GRASSIER_GRASS)
             return orig;
         var client = Minecraft.getInstance();
         Camera camera = client.gameRenderer.getMainCamera();
@@ -39,7 +40,7 @@ public abstract class GrassConfigMixin
     @Inject(method = "updateDynamicWind", at = @At("HEAD"), cancellable = true)
     private static void unifiedWind$updateWind(float windTime, CallbackInfo ci)
     {
-        if(!CommonConfig.get().compat.grassierGrass)
+        if(!CommonConfig.get().compat.grassierGrass || CommonConfig.get().compat.driver == WindDrivers.GRASSIER_GRASS)
             return;
         var client = Minecraft.getInstance();
         Camera camera = client.gameRenderer.getMainCamera();
@@ -59,7 +60,7 @@ public abstract class GrassConfigMixin
     @Inject(method = "setWindDirectionDegrees", at = @At("HEAD"), cancellable = true)
     private static void unifiedWind$makeDirectionReadOnly(float degrees, CallbackInfo ci)
     {
-        if(!CommonConfig.get().compat.grassierGrass)
+        if(!CommonConfig.get().compat.grassierGrass || CommonConfig.get().compat.driver == WindDrivers.GRASSIER_GRASS)
             return;
         ci.cancel();
     }
@@ -67,7 +68,7 @@ public abstract class GrassConfigMixin
     @Inject(method = "setWindSpeed", at = @At("HEAD"), cancellable = true)
     private static void unifiedWind$makeSpeedReadOnly(int speed, CallbackInfo ci)
     {
-        if(!CommonConfig.get().compat.grassierGrass)
+        if(!CommonConfig.get().compat.grassierGrass || CommonConfig.get().compat.driver == WindDrivers.GRASSIER_GRASS)
             return;
         ci.cancel();
     }
