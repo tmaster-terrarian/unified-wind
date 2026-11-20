@@ -83,6 +83,10 @@ public class UnifiedWind
                 if(ModList.get().isLoaded("grassiergrass"))
                     currentDriver = new GrassierGrassDriver();
                 break;
+            case FALLING_LEAVES:
+                if(ModList.get().isLoaded("fallingleaves"))
+                    currentDriver = new FallingLeavesDriver();
+                break;
             default:
                 throw new IllegalStateException("Unexpected value: " + config.compat.driver);
         }
