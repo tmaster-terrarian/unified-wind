@@ -52,6 +52,7 @@ public class CommonConfig extends PartitioningSerializer.GlobalData
     @Config(name = "compat")
     public static class CompatSection implements ConfigData
     {
+        @ConfigEntry.Gui.RequiresRestart
         @ConfigEntry.Gui.PrefixText
         public WindDrivers driver = WindDrivers.INTEGRATED;
 
