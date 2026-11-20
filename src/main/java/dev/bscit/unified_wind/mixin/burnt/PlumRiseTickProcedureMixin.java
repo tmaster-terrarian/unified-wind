@@ -2,6 +2,7 @@ package dev.bscit.unified_wind.mixin.burnt;
 
 import dev.bscit.unified_wind.CommonConfig;
 import dev.bscit.unified_wind.UnifiedWind;
+import dev.bscit.unified_wind.api.WindData;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.server.level.ServerLevel;
@@ -37,9 +38,9 @@ public class PlumRiseTickProcedureMixin
         {
             if(e != null && e.getType() == EntityType.ITEM_DISPLAY && !e.isRemoved())
             {
-                Vector3f wind = UnifiedWind.getWind(e.getX(), e.getY(), e.getZ(), level);
-                double dx = wind.x * 0.25;
-                double dz = wind.z * 0.25;
+                WindData wind = UnifiedWind.getWind(level, e.getX(), e.getY(), e.getZ());
+                double dx = wind.getVelocity().x * 0.25;
+                double dz = wind.getVelocity().z * 0.25;
 
                 Set<String> tags = e.getTags();
                 if(tags.contains("burnt_any_plume") && ((!tags.contains("far_burnt_plume") || gameTime % 2L == 0L) && (!tags.contains("distant_burnt_plume") || gameTime % 4L == 0L)))

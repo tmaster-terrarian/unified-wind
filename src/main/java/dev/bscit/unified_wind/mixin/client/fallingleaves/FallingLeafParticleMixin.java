@@ -23,7 +23,7 @@ public class FallingLeafParticleMixin
         if(!CommonConfig.get().compat.fallingLeaves)
             return original;
         var p = (ParticleAccessor)this;
-        return UnifiedWind.getWind(p.unifiedWind$getX(), p.unifiedWind$getY(), p.unifiedWind$getZ()).x * 0.8f;
+        return (float)(UnifiedWind.getWind(p.unifiedWind$getX(), p.unifiedWind$getY(), p.unifiedWind$getZ()).getX() * 0.8);
     }
 
     @ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", opcode = Opcodes.GETSTATIC, target = "Lde/cheaterpaul/fallingleaves/util/Wind;windZ:F"))
@@ -32,6 +32,6 @@ public class FallingLeafParticleMixin
         if(!CommonConfig.get().compat.fallingLeaves)
             return original;
         var p = (ParticleAccessor)this;
-        return UnifiedWind.getWind(p.unifiedWind$getX(), p.unifiedWind$getY(), p.unifiedWind$getZ()).z * 0.8f;
+        return (float)(UnifiedWind.getWind(p.unifiedWind$getX(), p.unifiedWind$getY(), p.unifiedWind$getZ()).getZ() * 0.8);
     }
 }

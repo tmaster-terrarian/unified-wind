@@ -22,7 +22,7 @@ public class ParticleRainMixin
     {
         if(!CommonConfig.get().compat.particleRain)
             return;
-        cir.setReturnValue(UnifiedWind.getWind(x, y, z));
+        cir.setReturnValue(UnifiedWind.getWind(x, y, z).getVelocityAsFloat());
     }
 
     @Inject(method = "yLevelWindMultiplier", cancellable = true, at = @At(value = "HEAD"))

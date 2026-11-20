@@ -4,12 +4,12 @@ import com.leonardoinc22.shortgrass.config.GrassConfig;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.bscit.unified_wind.CommonConfig;
 import dev.bscit.unified_wind.UnifiedWind;
+import dev.bscit.unified_wind.api.WindData;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,7 +33,7 @@ public abstract class GrassConfigMixin
         var client = Minecraft.getInstance();
         Camera camera = client.gameRenderer.getMainCamera();
         Vec3 pos = camera.getPosition();
-        return UnifiedWind.getWindAngle(pos.x, pos.y, pos.z, client.level);
+        return (float)UnifiedWind.getWind(client.level, pos.x, pos.y, pos.z).getPlanarDirection();
     }
 
     @Inject(method = "updateDynamicWind", at = @At("HEAD"), cancellable = true)
@@ -44,13 +44,13 @@ public abstract class GrassConfigMixin
         var client = Minecraft.getInstance();
         Camera camera = client.gameRenderer.getMainCamera();
         Vec3 pos = camera.getPosition();
-        Vector3f wind = UnifiedWind.getWind(pos.x, pos.y, pos.z, client.level);
+        WindData wind = UnifiedWind.getWind(client.level, pos.x, pos.y, pos.z);
 
-        float angle = (float)Math.toDegrees(UnifiedWind.getAngle(wind.x, wind.z) + Math.PI * 0.5);
+        float angle = (float)Math.toDegrees(wind.getPlanarDirection() + Math.PI * 0.5);
         angle = angle < 0.0F ? angle + 360.0F : angle;
 
         GrassConfig.windDirectionDegrees = angle;
-        effectiveWindSpeed = wind.length() * 5 * 15 * GrassConfig.dynamicWindSpeedLimit();
+        effectiveWindSpeed = (float)wind.getPlanarStrength() * 5 * 15 * GrassConfig.dynamicWindSpeedLimit();
         GrassConfig.windSpeed = Math.round(effectiveWindSpeed);
 
         ci.cancel();

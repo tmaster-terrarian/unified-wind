@@ -50,7 +50,7 @@ public class WindVaneBlockTileRendererMixin
         double gameTime = (level.getGameTime() + (double)partialTicks) * 0.5;
         float shakiness = (float)(Math.sin(gameTime * windStrength) * Math.PI * 0.06 * windStrength/3.2);
         var pos = instance.getBlockPos();
-        float yaw = (float)Math.toDegrees(shakiness + UnifiedWind.getWindAngle(pos.getX(), pos.getY(), pos.getZ(), instance.getLevel()));
+        float yaw = (float)Math.toDegrees(shakiness + UnifiedWind.getWind(instance.getLevel(), pos.getX(), pos.getY(), pos.getZ()).getPlanarDirection());
 
         if(accessor.unifiedWind$getWindChargedTicks() > 0)
             yaw += (float)(Math.pow((accessor.unifiedWind$getWindChargedTicks() - partialTicks) / 40f, 3) * 360 * 6);

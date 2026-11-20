@@ -26,6 +26,8 @@
     "text.autoconfig.unified_wind.option.wind.storm.directionVariance": "Direction Variance",
 
     "text.autoconfig.unified_wind.category.compat": "compat",
+    "text.autoconfig.unified_wind.option.compat.driver.@PrefixText": "This option defines which mod controls the wind behavior of all the below mods. Use the INTEGRATED setting for unified wind's behavior. NOTE: the INTEGRATED option will be used if the driving mod is not loaded!",
+    "text.autoconfig.unified_wind.option.compat.driver": "Wind Driver",
     "text.autoconfig.unified_wind.option.compat.vanilla.@PrefixText": "These settings control whether Unified Wind should modify the behavior of each supported mod. In most cases, it causes the affected mod's config to be completely ignored in favor of Unified Wind.",
     "text.autoconfig.unified_wind.option.compat.vanilla": "Vanilla",
     "text.autoconfig.unified_wind.option.compat.vanilla.@Tooltip": "When enabled, many built-in particles will follow unified wind.",

@@ -5,7 +5,7 @@ import dev.bscit.unified_wind.UnifiedWind;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.CherryParticle;
 import net.minecraft.client.particle.TextureSheetParticle;
-import org.joml.Vector3f;
+import org.joml.Vector3d;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -41,7 +41,7 @@ public abstract class CherryParticleMixin extends TextureSheetParticle
             return;
         float f = 300 - lifetime;
         float f1 = Math.min(f / 300, 1);
-        Vector3f wind = UnifiedWind.getWind(x, y, z);
+        Vector3d wind = UnifiedWind.getWind(x, y, z).getVelocity();
         double d0 = wind.x * Math.pow(f1, 1.25) * 0.008;
         double d1 = wind.z * Math.pow(f1, 1.25) * 0.008;
         xd += d0;

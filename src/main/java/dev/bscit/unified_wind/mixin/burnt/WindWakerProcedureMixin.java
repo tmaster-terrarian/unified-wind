@@ -5,7 +5,6 @@ import dev.bscit.unified_wind.UnifiedWind;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.pixelbank.burnt.network.BurntModVariables;
 import net.pixelbank.burnt.procedures.WindWakerProcedure;
@@ -28,9 +27,9 @@ public class WindWakerProcedureMixin
 
         BurntModVariables.MapVariables mvSC = BurntModVariables.MapVariables.get(world);
 
-        var wind = UnifiedWind.getWind(0, 63, 0, level);
-        double newSpeed = wind.length();
-        double newAngle = UnifiedWind.getAngle(wind.x, wind.z);
+        var wind = UnifiedWind.getWind(level, 0, 63, 0);
+        double newSpeed = wind.getPlanarStrength();
+        double newAngle = wind.getPlanarDirection();
         boolean changedSC = false;
 
         if (Math.abs(newSpeed - mvSC.windSpeed) > 0.1) {

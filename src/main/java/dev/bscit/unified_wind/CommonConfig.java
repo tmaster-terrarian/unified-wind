@@ -53,6 +53,9 @@ public class CommonConfig extends PartitioningSerializer.GlobalData
     public static class CompatSection implements ConfigData
     {
         @ConfigEntry.Gui.PrefixText
+        public WindDrivers driver = WindDrivers.INTEGRATED;
+
+        @ConfigEntry.Gui.PrefixText
         @ConfigEntry.Gui.Tooltip
         public boolean vanilla = true;
 

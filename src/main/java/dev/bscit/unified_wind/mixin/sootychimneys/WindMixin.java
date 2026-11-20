@@ -22,8 +22,8 @@ public class WindMixin
     {
         if(!CommonConfig.get().compat.sootyChimneys)
             return;
-        var wind = UnifiedWind.getWind(0, 63, 0, level);
-        Wind.getWind().set(Math.toDegrees(UnifiedWind.getAngle(wind.x, wind.z)), wind.length());
+        var wind = UnifiedWind.getWind(level, 0, 63, 0);
+        Wind.getWind().set(Math.toDegrees(wind.getPlanarDirection()), (float)wind.getPlanarStrength());
         ci.cancel();
     }
 }
