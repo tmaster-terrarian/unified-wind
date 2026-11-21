@@ -22,8 +22,7 @@ Currently supported mods (all are toggleable):
 - [Visuality: Reforged](https://modrinth.com/mod/visuality-forge)
 - [Particular Reforged](https://modrinth.com/mod/particular-reforged)
 - [Supplementaries](https://modrinth.com/mod/supplementaries)
-- ...and more to come (hey players! please feel free to suggest mods to add, or contact the devs of your favorite mod
-and ask them to implement it themselves! (sorry devs))
+- ...and more to come (hey players! please feel free to suggest mods to add!)
 
 Mods that can act as the wind provider:
 - Unified Wind (hey, that's me!)
