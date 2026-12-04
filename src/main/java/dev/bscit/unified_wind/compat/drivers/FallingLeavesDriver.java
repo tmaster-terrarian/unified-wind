@@ -1,4 +1,4 @@
-package dev.bscit.unified_wind.api.drivers;
+package dev.bscit.unified_wind.compat.drivers;
 
 import de.cheaterpaul.fallingleaves.util.Wind;
 import dev.bscit.unified_wind.api.WindData;

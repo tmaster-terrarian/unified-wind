@@ -1,4 +1,4 @@
-package dev.bscit.unified_wind.api.drivers;
+package dev.bscit.unified_wind.compat.drivers;
 
 import com.leonardoinc22.shortgrass.config.GrassConfig;
 import dev.bscit.unified_wind.api.WindData;
