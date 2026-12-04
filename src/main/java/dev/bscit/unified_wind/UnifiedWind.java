@@ -35,7 +35,7 @@ import org.slf4j.Logger;
 public class UnifiedWind
 {
     public static final String MODID = "unified_wind";
-    private static final Logger LOGGER = LogUtils.getLogger();
+    static final Logger LOGGER = LogUtils.getLogger();
 
     private static WindDriver currentDriver;
 
@@ -210,29 +210,8 @@ public class UnifiedWind
         LOGGER.info("HELLO from server starting");
     }
 
-    // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-    @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
-    public static class ClientModEvents
+    public static WindDriver getCurrentWindDriver()
     {
-        @SubscribeEvent
-        public static void onClientSetup(FMLClientSetupEvent event)
-        {
-            // Some client setup code
-            LOGGER.info("HELLO FROM CLIENT SETUP");
-        }
-
-        @SubscribeEvent
-        public static void onTick(ClientTickEvent.Pre event)
-        {
-            if(currentDriver instanceof DefaultWindDriver)
-                DefaultWindDriver.clientTick(event);
-        }
-
-        @SubscribeEvent
-        public static void onRender(RenderFrameEvent.Pre event)
-        {
-            if(currentDriver instanceof DefaultWindDriver)
-                DefaultWindDriver.clientRender(event);
-        }
+        return currentDriver;
     }
 }
