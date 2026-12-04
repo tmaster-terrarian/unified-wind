@@ -11,6 +11,8 @@ directions. A textbook "once you see it you can't unsee it" situation lol.
 ### compatibility
 No, I will not backport/update the mod to other Minecraft versions!!!
 
+[WindLink](https://modrinth.com/mod/windlink) is highly recommended, it's the most advanced wind mod I've ever seen.
+
 Currently supported mods (all are toggleable):
 - Minecraft (several particles are affected by wind!)
 - [Particle Rain](https://modrinth.com/mod/particle-rain)
@@ -25,7 +27,7 @@ Currently supported mods (all are toggleable):
 - ...and more to come (hey players! please feel free to suggest mods to add!)
 
 Mods that can act as the wind provider:
-- Unified Wind (hey, that's me!)
+- [WindLink](https://modrinth.com/mod/windlink)
 - [Falling Leaves](https://modrinth.com/mod/fallingleaves)
 - [Grassier Grass](https://modrinth.com/mod/grassier-grass)
 - ...and more to come (devs: please feel free to [create a `WindDriver` for your mod](https://github.com/tmaster-terrarian/unified-wind/wiki/Guide-for-mod-developers%3A-how-to-add-Unified-Wind-support-to-your-mod!#providing-wind) and tell me about it!)
