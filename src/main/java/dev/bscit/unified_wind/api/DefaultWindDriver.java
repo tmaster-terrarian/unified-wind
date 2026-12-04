@@ -1,7 +1,7 @@
 package dev.bscit.unified_wind.api;
 
 import dev.bscit.unified_wind.CommonConfig;
-import dev.bscit.unified_wind.SimpleCloudsBridge;
+import dev.bscit.unified_wind.compat.SimpleCloudsBridge;
 import dev.bscit.unified_wind.UnifiedWind;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -17,7 +17,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import org.joml.SimplexNoise;
 import org.joml.Vector3d;
-import org.joml.Vector3f;
 
 public class DefaultWindDriver extends WindDriver
 {

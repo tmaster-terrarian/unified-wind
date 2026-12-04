@@ -1,4 +1,4 @@
-package dev.bscit.unified_wind;
+package dev.bscit.unified_wind.compat;
 
 import dev.nonamecrackers2.simpleclouds.common.world.CloudManager;
 import net.minecraft.world.level.Level;
