@@ -89,6 +89,7 @@ public class UnifiedWind
                 break;
             case WINDLINK:
                 if(ModList.get().isLoaded("windlink"))
+                    // windlink is strictly closed source, so we load it via reflection.
                     currentDriver = externalDriver("com.plunderpixels.wind.neoforge.UnifiedWindDriver");
                 break;
             default:
@@ -106,7 +107,7 @@ public class UnifiedWind
         }
         catch(Throwable e)
         {
-            LOGGER.error("Could not create the wind driver {}, falling back to the integrated driver", className, e);
+            LOGGER.error("Could not create wind driver from class path \"{}\", falling back to the integrated driver.", className, e);
             return null;
         }
     }
