@@ -87,11 +87,28 @@ public class UnifiedWind
                 if(ModList.get().isLoaded("fallingleaves"))
                     currentDriver = new FallingLeavesDriver();
                 break;
+            case WINDLINK:
+                if(ModList.get().isLoaded("windlink"))
+                    currentDriver = externalDriver("com.plunderpixels.wind.neoforge.UnifiedWindDriver");
+                break;
             default:
                 throw new IllegalStateException("Unexpected value: " + config.compat.driver);
         }
         if(currentDriver == null)
             currentDriver = new DefaultWindDriver();
+    }
+
+    private static WindDriver externalDriver(String className)
+    {
+        try
+        {
+            return (WindDriver)Class.forName(className).getDeclaredConstructor().newInstance();
+        }
+        catch(Throwable e)
+        {
+            LOGGER.error("Could not create the wind driver {}, falling back to the integrated driver", className, e);
+            return null;
+        }
     }
 
     private static String logCompat(boolean configCondition, String modId, String modName)
